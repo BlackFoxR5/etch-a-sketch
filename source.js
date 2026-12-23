@@ -1,48 +1,54 @@
-const container = document.querySelector(".container");
-const gridsize = document.querySelector(".size");
-const reset = document.querySelector(".reset");
+console.log("OK");
 
-let n = 10;
+function createGrids(n) {
+    let mainContainer = document.querySelector(".mainContainer");
+    mainContainer.textContent = "";
 
-function createGrid(n) {
-    container.textContent = "";
+    const gridSize = `${100 / n}%`;
 
-    let squareSize = 500 / n;
-    
-    //creates grid
-    for(let i = 1; i <= n * n; i ++) {
-        const gridsquares = document.createElement("div");
-        gridsquares.classList.add("gridsquares");
-        gridsquares.style.width = `${squareSize}px`;
-        gridsquares.style.height = `${squareSize}px`;
-        gridsquares.style.flexBasis = `${squareSize}px`;
-        gridsquares.style.boxSizing = "border-box";
-        container.appendChild(gridsquares);
-    };
+    for(let i = 0; i < n * n; i++) {
+        const grid = document.createElement("div");
+        grid.classList.add("grid-cell");
 
-    //hover effect
-    document.querySelectorAll(".gridsquares").forEach(item => {
-        item.addEventListener("mouseover", () => {
-            item.style.backgroundColor = "hotpink";
-        });
-    });    
+        //dynamic width and height of each individual grid
+        grid.style.flex = `0 0 ${gridSize}`;
+        grid.style.height = gridSize;
+
+        //hover effect
+        grid.addEventListener("mouseover", () => {
+            grid.style.backgroundColor = getRandomColor();
+        })
+
+        //each grid appended to the main div
+        mainContainer.appendChild(grid);
+    }
 }
 
-createGrid(n); //default grid of size 10
 
-gridsize.addEventListener("click", () => {
-    let size = Number(prompt ("Enter grid number"));
-    if(!isNaN(size) && size > 0 && size < 100) {
-        n = size;
-        createGrid(n);
+function getRandomColor() {
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
+const resizeBtn = document.querySelector(".resizeBtn");
+resizeBtn.addEventListener("click", () =>{
+    const newGridSize = Number(prompt("Enter a number between 0 - 50"));
+    if(Number.isInteger(newGridSize) && newGridSize > 0 && newGridSize <= 50) {
+        createGrids(newGridSize);
     } else {
-        alert("Enter digit between 0 and 50")
+        alert("Enter a number between 0 to 50!");
     }
-    console.log(n);
 });
 
-reset.addEventListener("click", () => {
-    document.querySelectorAll(".gridsquares").forEach(item => {
-        item.style.backgroundColor = "lightblue";
-    }); 
+const resetBtn = document.querySelector(".resetBtn");
+resetBtn.addEventListener("click", () => {
+    const cell = document.querySelectorAll(".grid-cell");
+    cell.forEach((item) => {
+        item.style.backgroundColor = "";
+    });
 });
+
+createGrids(16);
