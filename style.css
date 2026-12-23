@@ -1,35 +1,95 @@
+:root {
+    --beige: beige;
+    --pink: lightpink;
+    --white: white;
+    --rose: #e58a9b;
+    --plum: #6b2d3c;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
 }
 
 body {
+    min-height: 100vh;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    background-color: beige;
+    padding: 16px;
+    background-color: var(--beige);
+    color: var(--plum);
+    font-family: Fredoka, system-ui, sans-serif;
 }
 
+/* the pink toy body */
+.toy {
+    width: min(700px, 100%, 100vh - 210px);
+    min-width: 280px;
+    padding: clamp(12px, 3vw, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--pink);
+    border-radius: 32px;
+    box-shadow: 0 10px 0 var(--rose);
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 600;
+}
+
+/* the screen */
 .mainContainer {
-    width: min(650px, 90vw);
+    width: 100%;
     aspect-ratio: 1/1;
-    /* height: 650px; */
     display: flex;
     flex-wrap: wrap;
-    border: 3px solid white;
-    background-color: lightpink;
+    align-content: flex-start;
+    overflow: hidden;
+    background: #fff5f6;
+    border: 8px solid var(--white);
+    border-radius: 14px;
 }
 
 .grid-cell {
-    border: 1px solid white;
+    border: 0 solid var(--pink);
+    border-width: 0 1px 1px 0;
 }
 
 .info {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
+    gap: 12px;
+    text-align: center;
 }
 
-.reset {
-    margin: 20px 0 0 0;
+/* round knobs like in the real toy */
+.knob {
+    flex-shrink: 0;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 6px solid var(--rose);
+    background: var(--white);
+    color: var(--plum);
+    font: 600 1rem Fredoka, system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.knob:hover {
+    background: var(--beige);
+}
+
+.knob:active {
+    transform: translateY(3px);
+}
+
+/* when the knobs are accessed through keyboard */
+.knob:focus-visible {
+    outline: 3px solid var(--plum);
+    outline-offset: 3px;
 }

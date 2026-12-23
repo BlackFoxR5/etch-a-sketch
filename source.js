@@ -35,11 +35,14 @@ function getRandomColor() {
 
 const resizeBtn = document.querySelector(".resizeBtn");
 resizeBtn.addEventListener("click", () =>{
-    const newGridSize = Number(prompt("Enter a number between 0 - 50"));
+    const input = prompt("Enter a number between 1 -50");
+    if(input === null) return; //cancelled by user
+
+    const newGridSize = Number(input);
     if(Number.isInteger(newGridSize) && newGridSize > 0 && newGridSize <= 50) {
         createGrids(newGridSize);
     } else {
-        alert("Enter a number between 0 to 50!");
+        alert("Enter a whole number from 1 and 50!");
     }
 });
 
